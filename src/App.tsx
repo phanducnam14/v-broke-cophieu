@@ -55,7 +55,7 @@ export default function App() {
     return null;
   });
 
-  const [authForm, setAuthForm] = useState({ username: 'trader@awsadvisor.com', password: '123456' });
+  const [authForm, setAuthForm] = useState({ username: 'admin', password: '123456' });
   const [authError, setAuthError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [loginStep, setLoginStep] = useState(0);
@@ -463,11 +463,11 @@ export default function App() {
                     <User className="w-4 h-4" />
                   </span>
                   <input
-                    type="email"
+                    type="text"
                     value={authForm.username}
                     onChange={(e) => setAuthForm({ ...authForm, username: e.target.value })}
                     required
-                    placeholder="trader@awsadvisor.com"
+                    placeholder="admin"
                     className="w-full pl-10 pr-3 py-2 bg-slate-950 text-slate-100 rounded-lg border border-slate-800 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 placeholder-slate-700"
                   />
                 </div>
@@ -506,7 +506,8 @@ export default function App() {
                 <div className="font-bold text-amber-500 flex items-center gap-1 mb-1 font-mono">
                   <Key className="w-3" /> THÔNG TIN TRUY CẬP ĐỒ ÁN (PRESETS):
                 </div>
-                <div>• Tài khoản Broker: <code className="text-cyan-400 font-mono">trader@awsadvisor.com</code> (với Cognito ID)</div>
+                <div>• Tài khoản Admin: <code className="text-cyan-400 font-mono">admin</code> (Cognito Root)</div>
+                <div>• Tài khoản Broker: <code className="text-cyan-400 font-mono">trader@awsadvisor.com</code> (Cognito ID)</div>
                 <div>• Mật khẩu: <code className="text-cyan-400 font-mono">123456</code></div>
               </div>
             </form>

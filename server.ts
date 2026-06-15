@@ -178,10 +178,10 @@ function calculateTechnicalIndicators(history: Candle[]): TechnicalIndicators {
 // 1. Authentication preset (Amazon Cognito Simulation)
 app.post('/api/auth/login', (req, res) => {
   const { username, password } = req.body;
-  if (username === 'trader@awsadvisor.com' && password === '123456') {
+  if ((username === 'admin' || username === 'trader@awsadvisor.com') && password === '123456') {
     return res.status(200).json({
       userId: 'aws-user-89h1f29',
-      username: 'Nguyễn Đức Nam (Broker #240)',
+      username: username === 'admin' ? 'Nguyễn Đức Nam (Administrator)' : 'Nguyễn Đức Nam (Broker #240)',
       role: 'Trader_Broker',
       jwtToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.aws_cognito_simulated_token_2026',
       awsSessionExpires: new Date(Date.now() + 3600000 * 8).toISOString()
