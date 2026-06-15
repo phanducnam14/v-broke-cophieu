@@ -1,0 +1,6 @@
+{
+  "name": "Technical Analysis and AI Stock Advisor",
+  "description": "Hệ thống phân tích kỹ thuật chứng khoán tự động kết hợp AI agent quét thị trường, tính chỉ báo kỹ thuật, viết báo cáo phân tích uy tín và cung cấp Broker Dashboard kiểm duyệt gửi cho khách hàng.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
