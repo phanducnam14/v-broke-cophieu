@@ -43,16 +43,12 @@ import {
 
 export default function App() {
   // Session authentication state (Amazon Cognito simulated token)
-  const [session, setSession] = useState<UserSession | null>(() => {
-    const cached = localStorage.getItem('aws_broker_session');
-    if (cached) {
-      try {
-        return JSON.parse(cached);
-      } catch (e) {
-        return null;
-      }
-    }
-    return null;
+  const [session, setSession] = useState<UserSession | null>({
+    userId: 'aws-user-89h1f29',
+    username: 'Nguyễn Đức Nam (Administrator)',
+    role: 'Trader_Broker',
+    jwtToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.aws_cognito_simulated_token_2026',
+    awsSessionExpires: new Date(Date.now() + 3600000 * 8).toISOString()
   });
 
   const [authForm, setAuthForm] = useState({ username: 'admin', password: '123456' });
